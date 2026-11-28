@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Password Strength Classifier</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+  <main class="card">
+    <h1>Password Strength Checker</h1>
+    <p class="subtitle">Machine Learning model (Random Forest) classifies your password as Weak, Medium or Strong.</p>
+
+    <form id="pwForm">
+      <label for="password">Enter password</label>
+      <div class="input-row">
+        <input type="password" id="password" placeholder="Type a password..." autocomplete="off" required>
+        <button type="button" id="toggle" aria-label="Show password">Show</button>
+      </div>
+      <button type="submit" class="check-btn">Check Strength</button>
+    </form>
+
+    <section id="result" class="result hidden">
+      <p class="label">Result</p>
+      <p id="strength" class="strength"></p>
+      <div class="bar"><div id="barFill"></div></div>
+      <p id="confidence" class="confidence"></p>
+
+      <div class="features">
+        <div><span id="f-Length">0</span><small>Length</small></div>
+        <div><span id="f-Uppercase">0</span><small>Uppercase</small></div>
+        <div><span id="f-Lowercase">0</span><small>Lowercase</small></div>
+        <div><span id="f-Digits">0</span><small>Digits</small></div>
+        <div><span id="f-Special">0</span><small>Special</small></div>
+      </div>
+    </section>
+
+    <p id="error" class="error"></p>
+  </main>
+
+  <script>
+    const form = document.getElementById("pwForm");
+    const input = document.getElementById("password");
+    const toggle = document.getElementById("toggle");
+
+    toggle.addEventListener("click", () => {
+      const hidden = input.type === "password";
+      input.type = hidden ? "text" : "password";
+      toggle.textContent = hidden ? "Hide" : "Show";
+    });
+
+    form.addEventListener("submit", async (e) => {
+      e.preventDefault();
+      document.getElementById("error").textContent = "";
+
+      const res = await fetch("/predict", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ password: input.value })
+      });
+      const data = await res.json();
+
+      if (data.error) {
+        document.getElementById("error").textContent = data.error;
+        return;
+      }
+
+      const result = document.getElementById("result");
+      result.className = "result " + data.strength.toLowerCase();
+      document.getElementById("strength").textContent = data.strength;
+      document.getElementById("confidence").textContent =
+        "Model confidence: " + data.confidence + "%";
+
+      for (const [name, value] of Object.entries(data.features)) {
+        document.getElementById("f-" + name).textContent = value;
+      }
+    });
+  </script>
+</body>
+</html>

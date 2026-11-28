@@ -1,0 +1,88 @@
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+body {
+  font-family: "Segoe UI", Arial, sans-serif;
+  background: linear-gradient(135deg, #1e3a8a, #2563eb);
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+  color: #1f2937;
+}
+
+.card {
+  background: #fff;
+  width: 100%;
+  max-width: 460px;
+  padding: 32px;
+  border-radius: 16px;
+  box-shadow: 0 20px 40px rgba(0, 0, 0, 0.25);
+}
+
+h1 { font-size: 26px; color: #1e3a8a; margin-bottom: 6px; }
+.subtitle { font-size: 14px; color: #6b7280; margin-bottom: 24px; }
+
+label { font-weight: 600; font-size: 14px; display: block; margin-bottom: 8px; }
+
+.input-row { display: flex; gap: 8px; }
+
+input {
+  flex: 1;
+  padding: 12px 14px;
+  font-size: 16px;
+  border: 2px solid #d1d5db;
+  border-radius: 10px;
+  outline: none;
+}
+input:focus { border-color: #2563eb; }
+
+#toggle {
+  padding: 0 14px;
+  border: 2px solid #d1d5db;
+  background: #f9fafb;
+  border-radius: 10px;
+  cursor: pointer;
+}
+
+.check-btn {
+  width: 100%;
+  margin-top: 14px;
+  padding: 13px;
+  font-size: 16px;
+  font-weight: 600;
+  color: #fff;
+  background: #2563eb;
+  border: none;
+  border-radius: 10px;
+  cursor: pointer;
+}
+.check-btn:hover { background: #1d4ed8; }
+
+.result { margin-top: 26px; text-align: center; }
+.hidden { display: none; }
+.label { font-size: 13px; color: #6b7280; text-transform: uppercase; letter-spacing: 1px; }
+.strength { font-size: 34px; font-weight: 700; margin: 4px 0 10px; }
+.confidence { font-size: 13px; color: #6b7280; margin-top: 8px; }
+
+.bar { height: 10px; background: #e5e7eb; border-radius: 5px; overflow: hidden; }
+#barFill { height: 100%; width: 0; transition: width 0.4s; }
+
+.weak .strength { color: #dc2626; }
+.weak #barFill { width: 33%; background: #dc2626; }
+.medium .strength { color: #d97706; }
+.medium #barFill { width: 66%; background: #d97706; }
+.strong .strength { color: #16a34a; }
+.strong #barFill { width: 100%; background: #16a34a; }
+
+.features {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: 8px;
+  margin-top: 20px;
+}
+.features div { background: #f3f4f6; border-radius: 8px; padding: 10px 4px; }
+.features span { display: block; font-size: 20px; font-weight: 700; color: #1e3a8a; }
+.features small { font-size: 11px; color: #6b7280; }
+
+.error { color: #dc2626; margin-top: 14px; text-align: center; }
